@@ -1,0 +1,222 @@
+:root {
+    --primary: #e50914; /* Netflix Red */
+    --primary-hover: #b20610;
+    --dark-bg: #0f0f0f;
+    --glass-bg: rgba(20, 20, 20, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-white: #ffffff;
+    --text-gray: #a3a3a3;
+    --font-main: 'Poppins', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- DYNAMIC BACKGROUNDS --- */
+.background-overlay {
+    position: fixed;
+    top: 0; left: 0; w: 100%; h: 100%;
+    width: 100vw; height: 100vh;
+    background-image: url('https://image.tmdb.org/t/p/original/rAiYi0742d41l15729d7c92.jpg'); /* Default bg */
+    background-size: cover;
+    background-position: center;
+    z-index: -2;
+    transition: background-image 0.8s ease-in-out;
+}
+
+.background-dimmer {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, rgba(0,0,0,0.4) 0%, #0f0f0f 90%);
+    backdrop-filter: blur(8px); /* The "Frosted Glass" Background effect */
+    z-index: -1;
+}
+
+/* --- LAYOUT --- */
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- HEADER --- */
+header { margin-bottom: 50px; animation: fadeInDown 1s ease; }
+
+.logo {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.logo span { color: var(--primary); }
+.logo i { color: var(--primary); margin-right: 10px; }
+
+.subtitle {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+}
+
+/* --- SEARCH BAR (GLASSSMORPHISM) --- */
+.search-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 60px;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    border-radius: 50px;
+    padding: 8px;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-box:focus-within {
+    transform: scale(1.02);
+    box-shadow: 0 10px 40px rgba(229, 9, 20, 0.2);
+    border-color: var(--primary);
+}
+
+.search-icon {
+    font-size: 1.2rem;
+    color: var(--text-gray);
+    margin-left: 20px;
+}
+
+input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    padding: 15px 20px;
+    font-family: var(--font-main);
+    outline: none;
+}
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* --- GRID & CARDS --- */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+    padding: 20px 0;
+}
+
+.movie-card {
+    position: relative;
+    background: var(--card-bg);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.27);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    aspect-ratio: 2/3;
+}
+
+.movie-card:hover {
+    transform: scale(1.05) translateY(-10px);
+    z-index: 2;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Overlay Effect on Hover */
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, black 10%, transparent 100%);
+    padding: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.movie-card:hover .card-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-overlay h3 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.card-overlay p {
+    font-size: 0.9rem;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* --- LOADING ANIMATION --- */
+.loading-container {
+    margin: 50px 0;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid rgba(255,255,255,0.1);
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+.hidden { display: none; }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .logo { font-size: 2.5rem; }
+    .search-box { flex-direction: column; padding: 15px; border-radius: 30px; }
+    input { width: 100%; text-align: center; margin: 10px 0; }
+    button { width: 100%; }
+}

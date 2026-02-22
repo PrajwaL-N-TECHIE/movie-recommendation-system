@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinemaAI | Premium Recommender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="app-background" class="background-overlay"></div>
+    <div class="background-dimmer"></div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-film"></i> Cinema<span>AI</span>
+            </div>
+            <p class="subtitle">Curated recommendations powered by Artificial Intelligence</p>
+        </header>
+
+        <main>
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="movieInput" placeholder="What did you enjoy watching? (e.g. Interstellar)" autocomplete="off">
+                    <button id="searchBtn">Discover</button>
+                </div>
+            </div>
+
+            <div id="loading" class="loading-container hidden">
+                <div class="spinner"></div>
+                <p>Analyzing plot patterns...</p>
+            </div>
+
+            <div id="resultsArea" class="results-grid">
+                </div>
+        </main>
+
+        <footer>
+            <p>Designed for Movie Lovers</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
